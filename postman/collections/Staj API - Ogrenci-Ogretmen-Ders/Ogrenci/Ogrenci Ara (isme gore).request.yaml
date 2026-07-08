@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ogrenciler/ara?ad=Mehmet"
+method: GET
+queryParams:
+  ad: Mehmet
+order: 4000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/kayitlar/sec?ogrenciId={{studentId}}&dersId={{courseId}}"
+method: POST
+queryParams:
+  ogrenciId: "{{studentId}}"
+  dersId: "{{courseId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.environment.set('enrollmentId', json.id);
+      pm.test('onaylandi false ile basliyor', () => pm.expect(json.onaylandi).to.eql(false));
+    language: text/javascript
+order: 1000

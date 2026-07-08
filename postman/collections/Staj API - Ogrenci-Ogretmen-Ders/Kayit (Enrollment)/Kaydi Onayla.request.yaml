@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/kayitlar/{{enrollmentId}}/onayla"
+method: PUT
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      pm.test('onaylandi true oldu', () => pm.expect(pm.response.json().onaylandi).to.eql(true));
+    language: text/javascript
+order: 3000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/kayitlar/ogrenci/{{studentId}}/dersler"
+method: GET
+order: 4000

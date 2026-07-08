@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/dersler"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "ad": "Veri Yapilari",
+      "kod": "CS101",
+      "kredi": 4,
+      "teacher": { "id": {{teacherId}} }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.environment.set('courseId', json.id);
+    language: text/javascript
+order: 1000

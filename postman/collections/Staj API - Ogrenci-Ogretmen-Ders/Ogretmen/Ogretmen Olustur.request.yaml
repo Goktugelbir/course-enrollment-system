@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ogretmenler"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "ad": "Ahmet",
+      "soyad": "Yilmaz",
+      "email": "ahmet.yilmaz@example.com",
+      "bolum": "Bilgisayar Muhendisligi"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      pm.environment.set('teacherId', json.id);
+      pm.test('id donuyor', () => pm.expect(json.id).to.not.be.undefined);
+    language: text/javascript
+order: 1000

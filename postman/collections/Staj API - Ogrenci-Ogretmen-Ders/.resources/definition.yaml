@@ -1,0 +1,3 @@
+$kind: collection
+name: Staj API - Ogrenci/Ogretmen/Ders
+description: Ogrenci, Ogretmen, Ders ve Kayit yonetimi icin uctan uca test koleksiyonu. Once 'Local' environment'i sec, sonra bu koleksiyonu Runner ile ustten asagi calistir.

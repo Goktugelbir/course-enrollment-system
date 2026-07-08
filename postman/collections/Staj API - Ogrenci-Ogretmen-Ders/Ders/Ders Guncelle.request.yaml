@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/dersler/{{courseId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "ad": "Veri Yapilari ve Algoritmalar",
+      "kod": "CS101",
+      "kredi": 5,
+      "teacher": { "id": {{teacherId}} }
+    }
+order: 6000

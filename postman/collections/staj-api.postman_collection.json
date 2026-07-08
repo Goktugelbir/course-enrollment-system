@@ -1,0 +1,353 @@
+{
+  "info": {
+    "name": "Staj API - Ogrenci/Ogretmen/Ders",
+    "description": "Ogrenci, Ogretmen, Ders ve Kayit yonetimi icin uctan uca test koleksiyonu. Once 'Local' environment'i sec, sonra bu koleksiyonu Runner ile ustten asagi calistir.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ogretmen",
+      "item": [
+        {
+          "name": "Ogretmen Olustur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('teacherId', json.id);",
+                  "pm.test('id donuyor', () => pm.expect(json.id).to.not.be.undefined);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Ahmet\",\n  \"soyad\": \"Yilmaz\",\n  \"email\": \"ahmet.yilmaz@example.com\",\n  \"bolum\": \"Bilgisayar Muhendisligi\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ogretmenler", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler" ] }
+          }
+        },
+        {
+          "name": "Tum Ogretmenleri Listele",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "type": "text/javascript", "exec": [ "pm.test('200 OK', () => pm.response.to.have.status(200));" ] }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/ogretmenler", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler" ] }
+          }
+        },
+        {
+          "name": "Ogretmen Getir (id)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "type": "text/javascript", "exec": [ "pm.test('200 OK', () => pm.response.to.have.status(200));" ] }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/ogretmenler/{{teacherId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler", "{{teacherId}}" ] }
+          }
+        },
+        {
+          "name": "Ogretmen Ara (isme gore)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ogretmenler/ara?ad=Ahmet",
+              "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler", "ara" ],
+              "query": [ { "key": "ad", "value": "Ahmet" } ]
+            }
+          }
+        },
+        {
+          "name": "Ogretmen Guncelle",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "type": "text/javascript", "exec": [ "pm.test('200 OK', () => pm.response.to.have.status(200));" ] }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Ahmet\",\n  \"soyad\": \"Yilmaz\",\n  \"email\": \"ahmet.yilmaz@example.com\",\n  \"bolum\": \"Yazilim Muhendisligi\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ogretmenler/{{teacherId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler", "{{teacherId}}" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ders",
+      "item": [
+        {
+          "name": "Ders Olustur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('courseId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Veri Yapilari\",\n  \"kod\": \"CS101\",\n  \"kredi\": 4,\n  \"teacher\": { \"id\": {{teacherId}} }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/dersler", "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler" ] }
+          }
+        },
+        {
+          "name": "Tum Dersleri Listele",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dersler", "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler" ] }
+          }
+        },
+        {
+          "name": "Ders Getir (id)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dersler/{{courseId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler", "{{courseId}}" ] }
+          }
+        },
+        {
+          "name": "Ders Ara (isme gore)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dersler/ara?ad=Veri",
+              "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler", "ara" ],
+              "query": [ { "key": "ad", "value": "Veri" } ]
+            }
+          }
+        },
+        {
+          "name": "Ogretmenin Dersleri",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dersler/ogretmen/{{teacherId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler", "ogretmen", "{{teacherId}}" ] }
+          }
+        },
+        {
+          "name": "Ders Guncelle",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Veri Yapilari ve Algoritmalar\",\n  \"kod\": \"CS101\",\n  \"kredi\": 5,\n  \"teacher\": { \"id\": {{teacherId}} }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/dersler/{{courseId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "dersler", "{{courseId}}" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ogrenci",
+      "item": [
+        {
+          "name": "Ogrenci Olustur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('studentId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Mehmet\",\n  \"soyad\": \"Demir\",\n  \"email\": \"mehmet.demir@example.com\",\n  \"telefon\": \"05551234567\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ogrenciler", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler" ] }
+          }
+        },
+        {
+          "name": "Tum Ogrencileri Listele",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/ogrenciler", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler" ] }
+          }
+        },
+        {
+          "name": "Ogrenci Getir (id)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/ogrenciler/{{studentId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler", "{{studentId}}" ] }
+          }
+        },
+        {
+          "name": "Ogrenci Ara (isme gore)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/ogrenciler/ara?ad=Mehmet",
+              "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler", "ara" ],
+              "query": [ { "key": "ad", "value": "Mehmet" } ]
+            }
+          }
+        },
+        {
+          "name": "Ogrenci Guncelle",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Mehmet\",\n  \"soyad\": \"Demir\",\n  \"email\": \"mehmet.demir@example.com\",\n  \"telefon\": \"05559998877\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/ogrenciler/{{studentId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler", "{{studentId}}" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kayit (Enrollment)",
+      "item": [
+        {
+          "name": "Ders Sec",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('enrollmentId', json.id);",
+                  "pm.test('onaylandi false ile basliyor', () => pm.expect(json.onaylandi).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/kayitlar/sec?ogrenciId={{studentId}}&dersId={{courseId}}",
+              "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar", "sec" ],
+              "query": [ { "key": "ogrenciId", "value": "{{studentId}}" }, { "key": "dersId", "value": "{{courseId}}" } ]
+            }
+          }
+        },
+        {
+          "name": "Ders Sec - Cift Kayit (400 beklenir)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request - zaten kayitli', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/kayitlar/sec?ogrenciId={{studentId}}&dersId={{courseId}}",
+              "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar", "sec" ],
+              "query": [ { "key": "ogrenciId", "value": "{{studentId}}" }, { "key": "dersId", "value": "{{courseId}}" } ]
+            }
+          }
+        },
+        {
+          "name": "Kaydi Onayla",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('onaylandi true oldu', () => pm.expect(pm.response.json().onaylandi).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "{{baseUrl}}/api/kayitlar/{{enrollmentId}}/onayla", "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar", "{{enrollmentId}}", "onayla" ] }
+          }
+        },
+        {
+          "name": "Ogrencinin Secgtigi Dersler",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/kayitlar/ogrenci/{{studentId}}/dersler", "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar", "ogrenci", "{{studentId}}", "dersler" ] }
+          }
+        },
+        {
+          "name": "Ogretmenin Ogrencileri",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/kayitlar/ogretmen/{{teacherId}}/ogrenciler", "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar", "ogretmen", "{{teacherId}}", "ogrenciler" ] }
+          }
+        },
+        {
+          "name": "Tum Kayitlar",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/kayitlar", "host": [ "{{baseUrl}}" ], "path": [ "api", "kayitlar" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Temizlik (Cleanup)",
+      "item": [
+        {
+          "name": "Ogrenciyi Sil (kayitlari da siler)",
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [ "pm.test('204 No Content', () => pm.response.to.have.status(204));" ] } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/ogrenciler/{{studentId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogrenciler", "{{studentId}}" ] }
+          }
+        },
+        {
+          "name": "Ogretmeni Sil (derslerini de siler)",
+          "event": [
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [ "pm.test('204 No Content', () => pm.response.to.have.status(204));" ] } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/ogretmenler/{{teacherId}}", "host": [ "{{baseUrl}}" ], "path": [ "api", "ogretmenler", "{{teacherId}}" ] }
+          }
+        }
+      ]
+    }
+  ]
+}
