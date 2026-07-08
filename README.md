@@ -1,3 +1,5 @@
+**Türkçe** | [English](README.en.md)
+
 # Academix API
 
 Kurumsal düzeyde bir **Öğrenci–Öğretmen–Ders Kayıt Sistemi** backend'i. Spring Boot üzerine inşa edilmiş, katmanlı mimari (controller → service → repository → entity) ile yazılmış, iş kurallarını veritabanı seviyesinde de garanti altına alan bir REST API.
