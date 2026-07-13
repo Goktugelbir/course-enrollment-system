@@ -63,6 +63,7 @@ public class CourseService {
         course.setAd(updatedCourse.getAd());
         course.setKod(updatedCourse.getKod());
         course.setKredi(updatedCourse.getKredi());
+        course.setKontenjan(updatedCourse.getKontenjan());
         course.setTeacher(updatedCourse.getTeacher());
         return courseRepository.save(course);
     }

@@ -30,6 +30,13 @@ public class EnrollmentController {
         return enrollmentService.approve(id);
     }
 
+    // Reddet
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void reject(@PathVariable Integer id) {
+        enrollmentService.reject(id);
+    }
+
     // 29 - Öğrencinin seçtiği dersler
     @GetMapping("/ogrenci/{ogrenciId}/dersler")
     public List<Course> getCoursesByStudent(@PathVariable Integer ogrenciId) {

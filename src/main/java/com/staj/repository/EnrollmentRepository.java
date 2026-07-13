@@ -19,4 +19,6 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Integer>
     Optional<Enrollment> findByStudentIdAndCourseId(Integer studentId, Integer courseId);
 
     int countByStudentId(Integer studentId);
+
+    int countByCourseId(Integer courseId);
 }

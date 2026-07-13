@@ -36,6 +36,9 @@ public class EnrollmentService {
         if (enrollmentRepository.countByStudentId(studentId) >= MAX_COURSES_PER_STUDENT) {
             throw new IllegalStateException("Öğrenci en fazla " + MAX_COURSES_PER_STUDENT + " ders alabilir");
         }
+        if (course.getKontenjan() != null && enrollmentRepository.countByCourseId(courseId) >= course.getKontenjan()) {
+            throw new IllegalStateException("Ders kontenjanı dolu: " + courseId);
+        }
 
         return enrollmentRepository.save(new Enrollment(student, course));
     }
@@ -46,6 +49,14 @@ public class EnrollmentService {
                 .orElseThrow(() -> new IllegalArgumentException("Kayıt bulunamadı: " + enrollmentId));
         enrollment.setOnaylandi(true);
         return enrollmentRepository.save(enrollment);
+    }
+
+    // Reddet
+    public void reject(Integer enrollmentId) {
+        if (!enrollmentRepository.existsById(enrollmentId)) {
+            throw new IllegalArgumentException("Kayıt bulunamadı: " + enrollmentId);
+        }
+        enrollmentRepository.deleteById(enrollmentId);
     }
 
 

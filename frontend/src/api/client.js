@@ -1,8 +1,18 @@
 const BASE_URL = '/api';
+const AUTH_KEY = 'academix-auth';
+
+function authHeader() {
+  try {
+    const auth = JSON.parse(localStorage.getItem(AUTH_KEY));
+    return auth?.token ? { Authorization: `Bearer ${auth.token}` } : {};
+  } catch (e) {
+    return {};
+  }
+}
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    headers: { 'Content-Type': 'application/json', ...authHeader(), ...(options.headers || {}) },
     ...options,
   });
 

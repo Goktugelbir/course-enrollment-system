@@ -32,6 +32,10 @@ public class Course {
     @Column(name = "kredi")
     private Integer kredi;
 
+    // Null ise kontenjan sınırsız kabul edilir
+    @Column(name = "kontenjan")
+    private Integer kontenjan;
+
     // FetchType.LAZY çağrıldığında veritabanından çekilir — performans için önemli, gereksiz join yapılmaz.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ogretmen_id", nullable = false)
@@ -49,10 +53,11 @@ public class Course {
         createdAt = LocalDateTime.now();
     }
 
-    public Course(String ad, String kod, Integer kredi, Teacher teacher) {
+    public Course(String ad, String kod, Integer kredi, Integer kontenjan, Teacher teacher) {
         this.ad = ad;
         this.kod = kod;
         this.kredi = kredi;
+        this.kontenjan = kontenjan;
         this.teacher = teacher;
     }
 }

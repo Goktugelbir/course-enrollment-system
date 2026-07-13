@@ -27,10 +27,11 @@ public class CourseController {
                         @RequestParam(required = false) String ad,
                         @RequestParam(required = false) String kod,
                         @RequestParam(required = false) Integer kredi,
+                        @RequestParam(required = false) Integer kontenjan,
                         @RequestParam(required = false) Integer teacherId) throws IOException {
         Course course = RequestBodyUtils.isJson(request)
                 ? objectMapper.readValue(request.getInputStream(), Course.class)
-                : new Course(ad, kod, kredi, teacherReference(teacherId));
+                : new Course(ad, kod, kredi, kontenjan, teacherReference(teacherId));
         return courseService.save(course);
     }
 
@@ -59,10 +60,11 @@ public class CourseController {
                           @RequestParam(required = false) String ad,
                           @RequestParam(required = false) String kod,
                           @RequestParam(required = false) Integer kredi,
+                          @RequestParam(required = false) Integer kontenjan,
                           @RequestParam(required = false) Integer teacherId) throws IOException {
         Course course = RequestBodyUtils.isJson(request)
                 ? objectMapper.readValue(request.getInputStream(), Course.class)
-                : new Course(ad, kod, kredi, teacherReference(teacherId));
+                : new Course(ad, kod, kredi, kontenjan, teacherReference(teacherId));
         return courseService.update(id, course);
     }
 
