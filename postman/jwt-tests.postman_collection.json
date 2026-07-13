@@ -1,0 +1,324 @@
+{
+  "info": {
+    "name": "Academix - JWT Auth Tests",
+    "description": "JWT kimlik doğrulama ve rol bazlı yetkilendirmeyi uçtan uca test eder. Sırayla çalıştır (Collection Runner ile hepsi birden de çalışır).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "admin_email", "value": "admin@academix.com" },
+    { "key": "admin_sifre", "value": "admin123" },
+    { "key": "ogrenci_email", "value": "" },
+    { "key": "ogrenci_sifre", "value": "123456" },
+    { "key": "ogretmen_email", "value": "" },
+    { "key": "ogretmen_sifre", "value": "123456" },
+    { "key": "token_admin", "value": "" },
+    { "key": "token_ogrenci", "value": "" },
+    { "key": "token_ogretmen", "value": "" },
+    { "key": "ders_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Öğrenci",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('ogrenci_email', 'ogrenci_' + Date.now() + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('token null (register giriş yapmaz)', () => pm.expect(pm.response.json().token).to.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Test\",\n  \"soyad\": \"Öğrenci\",\n  \"email\": \"{{ogrenci_email}}\",\n  \"sifre\": \"{{ogrenci_sifre}}\",\n  \"rol\": \"OGRENCI\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Öğretmen",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('ogretmen_email', 'ogretmen_' + Date.now() + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Test\",\n  \"soyad\": \"Öğretmen\",\n  \"email\": \"{{ogretmen_email}}\",\n  \"sifre\": \"{{ogretmen_sifre}}\",\n  \"rol\": \"OGRETMEN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('token dönüyor', () => pm.expect(data.token).to.not.be.null);",
+                  "pm.test('rol ADMIN', () => pm.expect(data.rol).to.eql('ADMIN'));",
+                  "pm.collectionVariables.set('token_admin', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"sifre\": \"{{admin_sifre}}\"\n}"
+            },
+            "description": "ADMIN hesabı /api/auth/register ile oluşturulamaz (AuthService rol==ADMIN'i reddeder). Bu yüzden admin_email/admin_sifre collection variable'larını, DB'de zaten var olan bir admin hesabına göre düzenle."
+          }
+        },
+        {
+          "name": "Login Öğrenci",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('rol OGRENCI', () => pm.expect(data.rol).to.eql('OGRENCI'));",
+                  "pm.collectionVariables.set('token_ogrenci', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ogrenci_email}}\",\n  \"sifre\": \"{{ogrenci_sifre}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Öğretmen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('rol OGRETMEN', () => pm.expect(data.rol).to.eql('OGRETMEN'));",
+                  "pm.collectionVariables.set('token_ogretmen', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ogretmen_email}}\",\n  \"sifre\": \"{{ogretmen_sifre}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Token Yok -> 401 beklenir",
+      "item": [
+        {
+          "name": "GET /api/ogrenciler (token yok)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/ogrenciler" }
+        },
+        {
+          "name": "GET /api/dersler (token yok)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/dersler" }
+        },
+        {
+          "name": "GET /api/dersler (bozuk token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer bunu.kasitli.bozdum" }],
+            "url": "{{baseUrl}}/api/dersler"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. ADMIN'e Özel Endpoint'ler",
+      "item": [
+        {
+          "name": "GET /api/ogrenciler (admin) -> 200",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+            "url": "{{baseUrl}}/api/ogrenciler"
+          }
+        },
+        {
+          "name": "GET /api/ogrenciler (öğrenci token'ıyla) -> 403",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_ogrenci}}" }],
+            "url": "{{baseUrl}}/api/ogrenciler"
+          }
+        },
+        {
+          "name": "GET /api/ogretmenler (öğretmen token'ıyla) -> 403",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_ogretmen}}" }],
+            "url": "{{baseUrl}}/api/ogretmenler"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Ders / Kayıt Rol Testleri",
+      "item": [
+        {
+          "name": "POST /api/dersler (öğretmen) -> 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('ders_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token_ogretmen}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/dersler",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Test Dersi\",\n  \"kod\": \"TST{{$randomInt}}\",\n  \"kredi\": 4,\n  \"kontenjan\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /api/dersler (öğrenci) -> 403",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token_ogrenci}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/dersler",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ad\": \"Yetkisiz Ders\",\n  \"kod\": \"NO{{$randomInt}}\",\n  \"kredi\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /api/dersler (öğrenci) -> 200 (herkes okuyabilir)",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_ogrenci}}" }],
+            "url": "{{baseUrl}}/api/dersler"
+          }
+        },
+        {
+          "name": "DELETE /api/dersler/{{ders_id}} (öğretmen) -> 403 (sadece admin silebilir)",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('403 Forbidden', () => pm.response.to.have.status(403));"] } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_ogretmen}}" }],
+            "url": "{{baseUrl}}/api/dersler/{{ders_id}}"
+          }
+        },
+        {
+          "name": "DELETE /api/dersler/{{ders_id}} (admin) -> 204",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"] } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+            "url": "{{baseUrl}}/api/dersler/{{ders_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
