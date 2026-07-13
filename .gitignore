@@ -35,3 +35,8 @@ build/
 ### Environment ###
 .env
 .env.*
+
+### Claude Code / graphify ###
+.claude/
+graphify-out/
+CLAUDE.md
